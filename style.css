@@ -20,14 +20,50 @@ body, h1, h2, h3, p, dl, dd { margin: 0; }
   border-top: 3px solid var(--accent);
 }
 
-header { padding: clamp(2rem, 5vw, 3.75rem) 0; }
-.masthead {
+:root:lang(zh-CN) {
+  --serif: "Songti SC", "Noto Serif CJK SC", serif;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+header { padding: .5rem 0 clamp(2rem, 5vw, 3.75rem); }
+.topbar {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem 2rem;
+  gap: .25rem 1.5rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2.5rem);
 }
+.topbar .language-switch { align-items: center; gap: .25rem; }
+.language-switch a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+}
+.language-switch a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.language-switch span { color: var(--muted); }
+.profile {
+  display: grid;
+  grid-template-columns: clamp(7.5rem, 14vw, 10rem) minmax(0, 1fr);
+  grid-template-areas: "portrait name" "portrait bio";
+  align-items: center;
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+}
+.portrait {
+  grid-area: portrait;
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: .35rem;
+}
+.profile h1 { grid-area: name; align-self: end; }
 
 h1, h2, h3, dt { font-family: var(--serif); }
 h1 {
@@ -41,7 +77,15 @@ nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 a { color: var(--accent); text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .13em; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: .25rem; }
-.bio { max-width: 62ch; margin-top: 1.5rem; font-size: 1.15rem; }
+.bio { grid-area: bio; align-self: start; max-width: 62ch; margin-top: 1rem; font-size: 1.15rem; }
+.author-link { display: inline-block; margin-top: .5rem; font-size: 1rem; }
+
+footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
 
 section {
   display: grid;
@@ -55,22 +99,22 @@ section {
 h2 { font-size: 1.5rem; font-weight: 500; line-height: 1.3; }
 h3, dt { font-size: 1.35rem; font-weight: 600; line-height: 1.35; }
 h3 a { text-decoration-thickness: 1px; text-decoration-color: #93aeb5; }
-.entries, .education { display: grid; gap: 1.75rem; }
+.entries, .dated-list { display: grid; gap: 1.75rem; }
 .date { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
 article .date { margin-bottom: .35rem; }
 .role { margin: .4rem 0; font-weight: 600; }
 .role span { font-weight: 400; color: var(--muted); }
 article p:last-child { max-width: 60ch; }
 
-.education > div {
+.dated-list > div {
   display: grid;
   align-items: baseline;
   grid-template-columns: 1fr auto;
   column-gap: 1.5rem;
 }
-.education dt { font-size: 1.15rem; }
-.education dd { grid-column: 1; }
-.education .date { grid-column: 2; grid-row: 1; }
+.dated-list dt { font-size: 1.15rem; }
+.dated-list dd { grid-column: 1; }
+.dated-list .date { grid-column: 2; grid-row: 1; }
 
 .skip-link {
   position: absolute;
@@ -84,6 +128,15 @@ article p:last-child { max-width: 60ch; }
 
 @media (max-width: 46rem) {
   section { grid-template-columns: 1fr; gap: 1.25rem; }
-  .education > div { display: block; }
-  .masthead { align-items: flex-start; flex-direction: column; }
+  .dated-list > div { display: block; }
+}
+
+@media (max-width: 36rem) {
+  .profile {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-areas: "portrait name" "bio bio";
+    gap: 1rem;
+  }
+  .profile h1 { align-self: center; font-size: clamp(2rem, 7vw, 2.75rem); }
+  .bio { margin-top: 0; }
 }
