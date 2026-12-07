@@ -1,5 +1,8 @@
 // Both language editions share one date, including changes to their shared assets.
-const siteFiles = ["index.html", "zh.html", "style.css", "portrait.jpg", "last-updated.js"];
+const siteFiles = [
+  "index.html", "zh.html", "style.css", "portrait.jpg", "last-updated.js",
+  "ATLAS.webp", "STFC.webp", "IHEP.webp", "THU.webp", "ZJU.webp"
+];
 const commitsUrl = "https://api.github.com/repos/Yuxuan-zz/yuxuan.zhang.github.io/commits";
 
 async function newestFileEdit(readDate) {
